@@ -1,0 +1,15 @@
+.env*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+tmp/
+*.log
+*.apk
+*.aab
+/AquaSense-source.zip
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore

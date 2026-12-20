@@ -1,0 +1,10 @@
+# Comprendre le code
+
+- Dans models.dart, SensorReading regroupe les trois valeurs et l’heure. GreenhouseEvent décrit une action datée dont EventType détermine l’icône. ChatMessage distingue le texte de l’utilisateur de la réponse. Les méthodes json convertissent les objets en dictionnaires et les dates au format ISO.
+- AquaSense installe Material 3, la langue française et le thème. ChangeNotifierProvider crée un GreenhouseProvider unique. ChangeNotifier permet à notifyListeners de signaler une modification. MainScreen écoute avec context.watch et reconstruit les widgets concernés.
+- Un widget décrit une partie de l’interface. Le widget sensor utilise la même présentation pour trois grandeurs. TweenAnimationBuilder interpole les valeurs affichées sans modifier le modèle. Les peintres _Drop et _Plant dessinent le logo et la plante.
+- IndexedStack conserve les onglets en mémoire et montre celui dont l’indice est sélectionné. Controls et Assistant sont des StatefulWidget car ils conservent un aperçu ou une conversation. Les fonctions dashboard, history et about composent les autres vues.
+- simulateNextReading avance avec le reste de la division par quatre. Ainsi (3 + 1) % 4 vaut zéro. La comparaison stricte 25 < 35 donne vrai, tandis que 25 < 25 donne faux. Sans lecture, aucune alerte ne peut être calculée.
+- Controls affiche la valeur en cours de glissement. onChangeEnd appelle updateThreshold. togglePump change uniquement la pompe et son journal. clearHistory vide la liste des événements.
+- Assistant utilise ChatService pour vérifier GET /health et envoyer POST /api/chat. jsonEncode prépare le corps HTTP. jsonDecode interprète la réponse UTF-8. Réessayer reprend la question avec un contexte actualisé.
+- FastAPI associe les chemins aux fonctions Python. Pydantic contrôle les valeurs avant le traitement. complete passe les données validées au SDK asynchrone de Groq avec les règles de system_prompt.py. await laisse le serveur traiter les autres requêtes pendant l’attente. Les erreurs sont traduites sans renvoyer les exceptions techniques.
